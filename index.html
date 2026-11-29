@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JahitPintar Batam - Prototipe Aplikasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Bar Navigasi Demo -->
+  <div class="demo-topbar">
+    <div class="demo-topbar-left">
+      <span class="demo-badge">8 LAYAR</span>
+      <strong>JahitPintar Batam</strong>
+    </div>
+    <div class="demo-links">
+      <a href="wireframe.html">Wireframe</a>
+      <a href="style-guide.html">Style Guide</a>
+      <a href="before-after.html">Before-After</a>
+      <button type="button" onclick="resetDemoData()">Reset</button>
+      <button type="button" onclick="toggleCleanShot()">Mode Screenshot</button>
+    </div>
+  </div>
+
+  <!-- Lompat Cepat 8 Layar -->
+  <div class="demo-screen-jumper" id="screenJumper">
+    <button class="screen-pill active" onclick="goToScreen(1)">1. Masuk</button>
+    <button class="screen-pill" onclick="goToScreen(2)">2. Beranda</button>
+    <button class="screen-pill" onclick="goToScreen(3)">3. Pesanan</button>
+    <button class="screen-pill" onclick="goToScreen(4)">4. Kamera AI</button>
+    <button class="screen-pill" onclick="goToScreen(5)">5. Progres</button>
+    <button class="screen-pill" onclick="goToScreen(6)">6. Bot Tele</button>
+    <button class="screen-pill" onclick="goToScreen(7)">7. Kasir</button>
+    <button class="screen-pill" onclick="goToScreen(8)">8. Laporan</button>
+  </div>
+
+  <div class="workspace-wrap">
+    <div class="phone-shell">
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span>09:41 WIB</span>
+        <span>4G  •  94%</span>
+      </div>
+
+      <!-- Header Aplikasi -->
+      <header class="app-header" id="appHeader">
+        <div class="header-left">
+          <button class="back-btn" id="headerBackBtn" onclick="goToScreen(2)" title="Kembali" aria-label="Kembali">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="app-title-group">
+            <h1 id="headerTitle">JahitPintar</h1>
+            <p id="headerSubtitle">Masuk Akun</p>
+          </div>
+        </div>
+        <button class="role-chip" id="roleBadge" onclick="goToScreen(6)">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span>Bot Tele</span>
+        </button>
+      </header>
+
+      <!-- Isi Layar -->
+      <main class="app-main">
+
+        <!-- LAYAR 1: MASUK -->
+        <section class="screen active" id="screen-1">
+          <div style="text-align:center; padding:26px 10px 22px;">
+            <div style="width:64px; height:64px; margin:0 auto 14px; border-radius:16px; background:var(--primary); color:#FFFFFF; display:flex; align-items:center; justify-content:center;">
+              <svg class="ico ico-lg" style="width:30px;height:30px;" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+            </div>
+            <h2 style="font-size:21px; font-weight:800;">JahitPintar Batam</h2>
+            <p style="font-size:13px; color:var(--text-muted); margin-top:5px;">Pencatatan permak, jahit pakaian, dan kasir UMKM</p>
+          </div>
+
+          <div class="segmented" role="tablist" aria-label="Pilih Peran">
+            <button type="button" class="seg-btn active" id="roleTabPenjahit" onclick="selectRole('Penjahit')">Penjahit</button>
+            <button type="button" class="seg-btn" id="roleTabPelanggan" onclick="selectRole('Pelanggan')">Pelanggan</button>
+          </div>
+
+          <div class="card" style="padding:18px 16px;">
+            <div class="form-group">
+              <label class="form-label" for="loginShopInput">Nama Usaha Jahit</label>
+              <input id="loginShopInput" class="form-control" type="text" value="Jahit & Permak Berkah" />
+            </div>
+            <div class="form-group" style="margin-bottom:18px;">
+              <label class="form-label" for="loginPinInput">PIN Masuk (4 Digit)</label>
+              <input id="loginPinInput" class="form-control" type="password" value="1234" maxlength="6" />
+            </div>
+            <button type="button" class="btn btn-primary" onclick="handleLogin()">
+              Masuk ke Beranda
+            </button>
+          </div>
+
+          <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:16px;">
+            Data ukuran dan riwayat nota tersimpan aman otomatis
+          </p>
+        </section>
+
+        <!-- LAYAR 2: BERANDA -->
+        <section class="screen" id="screen-2">
+          <div class="slim-alert">
+            <span id="dashAlertText">3 jahitan aktif  •  2 stok menipis</span>
+            <button type="button" class="link-btn" style="color:var(--warning-text); text-decoration:underline;" onclick="goToScreen(8)">Lihat</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Antrean Aktif</div>
+              <div class="stat-value" id="statActiveOrders">3</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Kas Hari Ini</div>
+              <div class="stat-value" id="statTodayRevenue" style="color:var(--success);">Rp 185.000</div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <span class="section-label">Menu Cepat</span>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="quick-card" onclick="openNewOrderStep(1); goToScreen(3);">
+              <span class="quick-icon">
+                <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+              <div>
+                <div class="quick-title">Terima Jahitan</div>
+                <div class="quick-desc">Permak atau baru</div>
+              </div>
+            </button>
+            <button type="button" class="quick-card" onclick="goToScreen(4)">
+              <span class="quick-icon">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+              <div>
+                <div class="quick-title">Cek Sobek / Kain</div>
+                <div class="quick-desc">Kamera AI</div>
+              </div>
+            </button>
+            <button type="button" class="quick-card" onclick="goToScreen(5)">
+              <span class="quick-icon">
+                <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <div>
+                <div class="quick-title">Status Jahit</div>
+                <div class="quick-desc">Kabar otomatis</div>
+              </div>
+            </button>
+            <button type="button" class="quick-card" onclick="goToScreen(7)">
+              <span class="quick-icon">
+                <svg class="ico" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </span>
+              <div>
+                <div class="quick-title">Kasir POS</div>
+                <div class="quick-desc">Bayar dan nota</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <span class="section-label">Antrean Terdekat</span>
+            <button type="button" class="link-btn" onclick="goToScreen(5)">Semua &rarr;</button>
+          </div>
+          <div id="dashboardRecentList"></div>
+        </section>
+
+        <!-- LAYAR 3: PESANAN BARU -->
+        <section class="screen" id="screen-3">
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" id="orderStepTab1" onclick="openNewOrderStep(1)">1. Pilih Jenis</button>
+            <button type="button" class="seg-btn" id="orderStepTab2" onclick="openNewOrderStep(2)">2. Detail &amp; Harga</button>
+          </div>
+
+          <!-- Langkah 1 -->
+          <div id="orderStep1Pane">
+            <div class="section-head" style="margin-top:0;">
+              <span class="section-label">Jenis Layanan</span>
+              <button type="button" class="link-btn" onclick="togglePriceEditor()">Atur Harga Toko</button>
+            </div>
+
+            <div class="card" id="priceEditorBox" style="display:none; background:var(--bg-subtle);">
+              <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Patokan Harga Awal Toko (Rp)</div>
+              <div class="stats-grid" style="margin-bottom:8px;">
+                <div>
+                  <label class="form-label" style="font-size:12px;">Jahit Lubang</label>
+                  <input id="basePrice0" class="form-control" style="min-height:40px; padding:6px 10px;" type="number" step="5000" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px;">Kecil / Besar</label>
+                  <input id="basePrice1" class="form-control" style="min-height:40px; padding:6px 10px;" type="number" step="5000" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px;">Resleting</label>
+                  <input id="basePrice2" class="form-control" style="min-height:40px; padding:6px 10px;" type="number" step="5000" />
+                </div>
+                <div>
+                  <label class="form-label" style="font-size:12px;">Baju Baru</label>
+                  <input id="basePrice3" class="form-control" style="min-height:40px; padding:6px 10px;" type="number" step="5000" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" style="width:100%;" onclick="saveShopPrices()">Simpan Harga Toko</button>
+            </div>
+
+            <div class="catalog-grid" id="catalogGrid"></div>
+
+            <div class="card" style="background:var(--primary-soft); border-color:var(--primary-border);">
+              <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Layanan dipilih (ongkos bisa diubah di langkah 2)</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px;">
+                <strong id="selectedCatLabel" style="font-size:14px; color:var(--primary-soft-text);">Jahit Lubang / Sobek</strong>
+                <strong id="selectedCatPrice" style="font-size:14px; color:var(--primary);">Rp 20.000</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="openNewOrderStep(2)">
+              Lanjut Isi Detail &rarr;
+            </button>
+          </div>
+
+          <!-- Langkah 2 -->
+          <div id="orderStep2Pane" style="display:none;">
+            <div class="card">
+              <div class="form-group">
+                <label class="form-label" for="orderCustomer">Nama Pelanggan</label>
+                <input id="orderCustomer" class="form-control" type="text" placeholder="Contoh: Bang Dedi" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="orderNotes">Catatan Bagian yang Dijahit / Ukuran</label>
+                <input id="orderNotes" class="form-control" type="text" placeholder="Contoh: Kecilkan pinggang 3 cm" />
+              </div>
+
+              <div class="stats-grid" style="margin-bottom:11px;">
+                <div>
+                  <label class="form-label" for="orderUnitPrice">Ongkos / Pcs (Rp)</label>
+                  <input id="orderUnitPrice" class="form-control" type="number" step="5000" value="20000" oninput="recalcOrderPreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="orderQty">Jumlah Pakaian</label>
+                  <input id="orderQty" class="form-control" type="number" min="1" value="1" oninput="recalcOrderPreview()" />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label" for="orderDp">DP / Bayar Awal (Isi 0 jika bayar nanti)</label>
+                <input id="orderDp" class="form-control" type="number" step="5000" value="0" oninput="recalcOrderPreview()" />
+              </div>
+
+              <details class="optional-box">
+                <summary>Foto Baju, Tanggal &amp; Telegram</summary>
+                <div style="margin-top:10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="orderDeadline">Target Selesai</label>
+                    <input id="orderDeadline" class="form-control" type="date" value="2026-12-01" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="orderTelegram">Telegram Pelanggan</label>
+                    <input id="orderTelegram" class="form-control" type="text" value="@pelanggan" />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="orderRefPhoto">Foto Pakaian</label>
+                    <input id="orderRefPhoto" class="form-control" type="file" accept="image/*" style="padding-top:8px;" />
+                  </div>
+                </div>
+              </details>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--primary-soft); border-radius:10px; margin-bottom:12px;">
+                <div>
+                  <div style="font-size:12px; color:var(--text-muted); font-weight:700;">Total <span id="orderTotalPreview">Rp 20.000</span></div>
+                  <div style="font-size:14px; font-weight:800; color:var(--primary-soft-text);">Sisa Bayar <span id="orderRemainPreview">Rp 20.000</span></div>
+                </div>
+                <button type="button" class="link-btn" onclick="openNewOrderStep(1)">Ganti Jenis</button>
+              </div>
+
+              <button type="button" class="btn btn-primary" onclick="submitNewOrder()">
+                Simpan Jahitan
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAYAR 4: KAMERA AI -->
+        <section class="screen" id="screen-4">
+          <div class="scanner-box" id="scannerBox">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:10px;">
+              <span>VCS Inspeksi Kain &amp; Sobekan</span>
+              <span id="scanStatusLabel" style="color:#38BDF8;">Siap Pindai</span>
+            </div>
+
+            <div class="fabric-preview" id="fabricPreview">
+              <span class="vf-corner vf-tl"></span>
+              <span class="vf-corner vf-tr"></span>
+              <span class="vf-corner vf-bl"></span>
+              <span class="vf-corner vf-br"></span>
+              <div class="scan-laser"></div>
+              <div id="fabricVisualContent" style="text-align:center; padding:16px;">
+                <svg class="ico ico-lg" style="width:32px;height:32px;color:#94A3B8;margin-bottom:6px;" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <div style="font-size:13px; font-weight:600; color:#E2E8F0;">Arahkan kamera ke bagian sobek atau permukaan kain</div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+              <button type="button" class="btn btn-sm btn-danger" style="width:100%;" onclick="runFabricScan('defect')">
+                Uji Deteksi Sobek
+              </button>
+              <button type="button" class="btn btn-sm btn-success" style="width:100%;" onclick="runFabricScan('clean')">
+                Uji Kain Normal
+              </button>
+            </div>
+          </div>
+
+          <div class="card" id="vcsResultCard">
+            <div class="card-title">Hasil Analisis Kamera</div>
+            <p class="card-sub" id="vcsResultDesc">Pilih salah satu simulasi di atas untuk mendeteksi ukuran sobekan atau kelayakan bahan.</p>
+            <div id="vcsActionArea" style="margin-top:12px; display:none;">
+              <button type="button" class="btn btn-primary" onclick="confirmFabricToOrder()">
+                Simpan Bukti &amp; Lanjut ke Progres &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAYAR 5: PROGRES JAHIT -->
+        <section class="screen" id="screen-5">
+          <div class="form-group" style="margin-bottom:10px;">
+            <input id="orderSearchInput" class="form-control" type="search" placeholder="Cari nama pelanggan atau kode #JP..." oninput="renderOrdersList()" />
+          </div>
+
+          <div class="filter-tabs" id="orderFilterTabs">
+            <button class="screen-pill active" onclick="filterOrders('Semua', this)">Semua</button>
+            <button class="screen-pill" onclick="filterOrders('Antre', this)">Antre</button>
+            <button class="screen-pill" onclick="filterOrders('Dikerjakan', this)">Dikerjakan</button>
+            <button class="screen-pill" onclick="filterOrders('Selesai', this)">Selesai</button>
+          </div>
+
+          <p style="font-size:12px; color:var(--telegram); font-weight:700; margin-bottom:10px;">
+            Klik tahap pengerjaan untuk mengirim notifikasi otomatis ke Bot Telegram.
+          </p>
+
+          <div id="ordersListContainer"></div>
+        </section>
+
+        <!-- LAYAR 6: BOT TELEGRAM -->
+        <section class="screen" id="screen-6">
+          <div style="background:#0369A1; color:#FFFFFF; padding:12px 14px; border-radius:13px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <div style="font-size:14px; font-weight:800;">@JahitPintar_Bot</div>
+              <div style="font-size:11.5px; opacity:0.9;">Layanan Status Otomatis 24 Jam</div>
+            </div>
+            <span class="badge" style="background:#FFFFFF; color:#0369A1;">AKTIF</span>
+          </div>
+
+          <div class="tg-chat-window" id="tgChatWindow"></div>
+
+          <div class="tg-quick-replies">
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="sendTelegramCommand('/start')">Mulai (/start)</button>
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="sendTelegramCommand('Cek #JP-101')">Cek #JP-101</button>
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="sendTelegramCommand('Info Ongkos')">Info Ongkos</button>
+            <button type="button" class="btn btn-sm btn-outline" style="width:100%;" onclick="sendTelegramCommand('Lokasi Toko')">Lokasi Toko</button>
+          </div>
+        </section>
+
+        <!-- LAYAR 7: KASIR -->
+        <section class="screen" id="screen-7">
+          <div class="form-group">
+            <label class="form-label" for="posOrderSelect">Pilih Pesanan Pelanggan</label>
+            <select id="posOrderSelect" class="form-control" onchange="updatePosCalculation()"></select>
+          </div>
+
+          <div class="card" id="posDetailCard">
+            <div class="receipt-row"><span style="color:var(--text-muted);">Jenis Layanan</span><strong id="posServiceName">-</strong></div>
+            <div class="receipt-row"><span style="color:var(--text-muted);">Total Ongkos</span><strong id="posTotalAmount">Rp 0</strong></div>
+            <div class="receipt-row"><span style="color:var(--text-muted);">DP Masuk</span><strong id="posDpPaid" style="color:var(--success);">Rp 0</strong></div>
+            <hr style="border:none; border-top:1px dashed var(--border-input); margin:10px 0;" />
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:16.5px; font-weight:800;">
+              <span>Sisa Tagihan</span>
+              <span id="posRemainingDue" style="color:var(--primary);">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" id="payTabQris" onclick="selectPayMethod('QRIS')">QRIS UMKM</button>
+            <button type="button" class="seg-btn" id="payTabCash" onclick="selectPayMethod('Tunai')">Uang Tunai</button>
+          </div>
+
+          <div class="card" id="cashCalculatorBox" style="display:none;">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" for="cashReceivedInput">Uang Diterima (Rp)</label>
+              <input id="cashReceivedInput" class="form-control" type="number" step="5000" oninput="calcCashChange()" />
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
+              <span>Uang Kembalian</span>
+              <span id="cashChangeOutput" style="color:var(--success);">Rp 0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-success" onclick="processPosPayment()">
+            Bayar Lunas &amp; Cetak Nota
+          </button>
+        </section>
+
+        <!-- LAYAR 8: LAPORAN STOK & KAS -->
+        <section class="screen" id="screen-8">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Total Kas Masuk</div>
+              <div class="stat-value" id="reportTotalCash" style="color:var(--success);">Rp 0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Nota Lunas</div>
+              <div class="stat-value" id="reportPaidCount">0</div>
+            </div>
+          </div>
+
+          <div class="segmented" role="tablist">
+            <button type="button" class="seg-btn active" id="repTabStock" onclick="openReportTab('stock')">Stok Alat &amp; Kain</button>
+            <button type="button" class="seg-btn" id="repTabTx" onclick="openReportTab('tx')">Riwayat Kas</button>
+          </div>
+
+          <div id="stockTabPane">
+            <div id="stockListContainer"></div>
+          </div>
+
+          <div id="txTabPane" style="display:none;">
+            <div id="txHistoryContainer"></div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Navigasi Bawah (SVG Icons Bersih) -->
+      <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-item" data-target="2" onclick="goToScreen(2)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-item" data-target="3" onclick="openNewOrderStep(1); goToScreen(3);">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Pesanan</span>
+        </button>
+        <button type="button" class="nav-item" data-target="4" onclick="goToScreen(4)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Kamera</span>
+        </button>
+        <button type="button" class="nav-item" data-target="5" onclick="goToScreen(5)">
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Progres</span>
+        </button>
+        <button type="button" class="nav-item" data-target="7" onclick="goToScreen(7)">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span>Kasir</span>
+        </button>
+      </nav>
+
+      <!-- Notifikasi Singkat -->
+      <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+      <!-- Modal Nota -->
+      <div class="modal-backdrop" id="receiptModal">
+        <div class="receipt-card">
+          <div style="text-align:center; margin-bottom:14px; border-bottom:1px dashed var(--border-input); padding-bottom:10px;">
+            <h3 style="font-size:15.5px; font-weight:800;">NOTA PEMBAYARAN LUNAS</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="receiptShopLabel">Jahit &amp; Permak Berkah - Batam</p>
+          </div>
+          <div id="receiptBody"></div>
+          <div style="display:flex; gap:8px; margin-top:16px;">
+            <button type="button" class="btn btn-telegram btn-sm" style="flex:1;" onclick="sendReceiptToTelegram()">
+              Kirim ke Telegram
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeReceiptModal()">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

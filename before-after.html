@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iterasi Desain Before-After - JahitPintar Batam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background: #FFFFFF;
+      color: #0F172A;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .topbar a, .topbar button {
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.clean-shot .topbar { display: none !important; }
+    .sheet {
+      width: 1120px;
+      margin: 0 auto;
+      padding: 32px 38px 36px;
+      background: #FFFFFF;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5px solid #0F172A;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .doc-header h1 { font-size: 22px; font-weight: 800; }
+    .doc-header p { font-size: 13px; color: #475569; margin-top: 3px; }
+    .doc-meta { text-align: right; font-size: 12px; color: #334155; line-height: 1.5; }
+    .iter-block {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background: #FFFFFF;
+    }
+    .iter-title { font-size: 15.5px; font-weight: 800; color: #1E3A8A; margin-bottom: 6px; }
+    .iter-reason {
+      font-size: 12.5px;
+      color: #334155;
+      background: #F1F5F9;
+      padding: 7px 12px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+    }
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ba-panel { border-radius: 11px; padding: 13px 14px; border: 1.5px solid #CBD5E1; }
+    .ba-before { background: #FEF2F2; border-color: #FCA5A5; }
+    .ba-after { background: #ECFDF5; border-color: #6EE7B7; }
+    .ba-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .tag-before { background: #B91C1C; color: #FFFFFF; }
+    .tag-after { background: #047857; color: #FFFFFF; }
+    .mock-ui {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 11px 12px;
+    }
+    @media print { .topbar { display: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div><strong>JahitPintar Batam</strong> — Perbandingan Iterasi Desain (Before-After)</div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html">Prototype</a>
+      <a href="wireframe.html">Wireframe</a>
+      <a href="style-guide.html">Style Guide</a>
+      <button onclick="window.print()">Simpan PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="doc-header">
+      <div>
+        <h1>DOKUMENTASI ITERASI DESAIN ANTARMUKA (BEFORE - AFTER)</h1>
+        <p>Tiga Perbaikan Utama Berdasarkan Temuan Evaluasi Heuristik Nielsen dan Uji Usability</p>
+      </div>
+      <div class="doc-meta">
+        <strong>Lyana Sry Astuty Mendrofa (2422031)</strong><br/>
+        Interaksi Manusia dan Komputer - ITEBA
+      </div>
+    </div>
+
+    <!-- ITERASI 1 -->
+    <div class="iter-block">
+      <div class="iter-title">Perbaikan 1: Penyederhanaan Form Pesanan 2 Langkah &amp; Ongkos Fleksibel (Layar 3)</div>
+      <div class="iter-reason">
+        <strong>Temuan Evaluasi (H8 &amp; H2):</strong> Form pesanan awal menumpuk seluruh kolom dalam satu layar panjang dan mematok tarif kaku, padahal ongkos permak tiap pakaian berbeda-beda.
+      </div>
+      <div class="ba-grid">
+        <div class="ba-panel ba-before">
+          <span class="ba-tag tag-before">BEFORE (Sebelum Iterasi)</span>
+          <div class="mock-ui">
+            <div style="font-size:11.5px; color:#64748B; margin-bottom:5px;">10 kolom input bertumpuk memanjang ke bawah:</div>
+            <div style="border:1px solid #E2E8F0; padding:7px; border-radius:5px; font-size:11.5px; color:#991B1B;">
+              Tarif kaku tidak bisa diketik ulang per pesanan dan belum ada menu lipat foto pakaian.
+            </div>
+          </div>
+        </div>
+        <div class="ba-panel ba-after">
+          <span class="ba-tag tag-after">AFTER (Sesudah Iterasi)</span>
+          <div class="mock-ui">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#F1F5F9; padding:4px; border-radius:7px; font-size:12px; font-weight:700; text-align:center; margin-bottom:7px;">
+              <span style="color:#64748B; padding:4px;">1. Pilih Jenis</span>
+              <span style="background:#FFF; color:#1E40AF; padding:4px; border-radius:5px;">2. Detail &amp; Harga</span>
+            </div>
+            <div style="border:1px solid #93C5FD; background:#EFF6FF; padding:7px 9px; font-size:12px; font-weight:700; color:#1E3A8A; border-radius:6px;">
+              Input Ongkos / Pcs bebas diubah + lipatan opsional Foto Pakaian
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITERASI 2 -->
+    <div class="iter-block">
+      <div class="iter-title">Perbaikan 2: Penambahan Kolom Pencarian Pelanggan &amp; Badge Tagihan Kontras Tinggi (Layar 5)</div>
+      <div class="iter-reason">
+        <strong>Temuan Evaluasi (H6 Recognition Rather Than Recall):</strong> Saat antrean jahitan banyak, penjahit kesulitan mencari nama pelanggan tanpa kotak pencarian.
+      </div>
+      <div class="ba-grid">
+        <div class="ba-panel ba-before">
+          <span class="ba-tag tag-before">BEFORE (Sebelum Iterasi)</span>
+          <div class="mock-ui">
+            <div style="font-size:11.5px; color:#64748B; margin-bottom:5px;">Tanpa kotak cari, teks status kurang bayar tipis:</div>
+            <div style="border:1px solid #E2E8F0; padding:7px; border-radius:5px; font-size:11.5px; color:#64748B;">
+              Bang Dedi (#JP-101) - Jahit Lubang - Belum lunas
+            </div>
+          </div>
+        </div>
+        <div class="ba-panel ba-after">
+          <span class="ba-tag tag-after">AFTER (Sesudah Iterasi)</span>
+          <div class="mock-ui">
+            <div style="border:1.5px solid #94A3B8; padding:6px 10px; border-radius:7px; font-size:12.5px; font-weight:600; margin-bottom:7px;">
+              Cari nama pelanggan atau kode #JP...
+            </div>
+            <div style="border:1px solid #CBD5E1; padding:8px 10px; border-radius:7px; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;">Bang Dedi (#JP-101)</strong>
+              <span style="background:#FFFBEB; color:#78350F; border:1px solid #FCD34D; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px;">Tagihan Rp 20.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ITERASI 3 -->
+    <div class="iter-block" style="margin-bottom:0;">
+      <div class="iter-title">Perbaikan 3: Kalkulator Kembalian Tunai Otomatis &amp; Pengiriman Nota Satu Klik (Layar 7)</div>
+      <div class="iter-reason">
+        <strong>Temuan Evaluasi (H5 Error Prevention):</strong> Pembayaran tunai membutuhkan perhitungan kembalian otomatis setelah dikurangi uang muka (DP).
+      </div>
+      <div class="ba-grid">
+        <div class="ba-panel ba-before">
+          <span class="ba-tag tag-before">BEFORE (Sebelum Iterasi)</span>
+          <div class="mock-ui">
+            <div style="font-size:11.5px; color:#64748B; margin-bottom:6px;">Sisa tagihan dan uang kembalian dihitung manual</div>
+            <div style="background:#64748B; color:#FFF; text-align:center; padding:6px; border-radius:5px; font-size:11.5px; font-weight:700;">Tandai Lunas</div>
+          </div>
+        </div>
+        <div class="ba-panel ba-after">
+          <span class="ba-tag tag-after">AFTER (Sesudah Iterasi)</span>
+          <div class="mock-ui">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin-bottom:6px;">
+              <span>Uang Kembalian Otomatis</span><span style="color:#047857;">Rp 10.000</span>
+            </div>
+            <div style="background:#0369A1; color:#FFF; text-align:center; padding:7px; border-radius:6px; font-size:12px; font-weight:800;">
+              Kirim Nota ke Telegram (1-Klik)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('clean') === '1') {
+      document.body.classList.add('clean-shot');
+    }
+  </script>
+</body>
+</html>

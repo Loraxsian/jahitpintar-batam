@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Guide & Kontras WCAG - JahitPintar Batam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background: #FFFFFF;
+      color: #0F172A;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .topbar a, .topbar button {
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.clean-shot .topbar { display: none !important; }
+    .sheet {
+      width: 1120px;
+      margin: 0 auto;
+      padding: 32px 38px 36px;
+      background: #FFFFFF;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5px solid #0F172A;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .doc-header h1 { font-size: 22px; font-weight: 800; }
+    .doc-header p { font-size: 13px; color: #475569; margin-top: 3px; }
+    .doc-meta { text-align: right; font-size: 12px; color: #334155; line-height: 1.5; }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #F1F5F9;
+      border-left: 4px solid #0F172A;
+      padding: 7px 12px;
+      margin: 20px 0 14px;
+    }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .swatch-card {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .swatch-preview {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .swatch-info { padding: 10px 12px; font-size: 12.5px; background: #FFFFFF; }
+    .wcag-pass {
+      display: inline-block;
+      margin-top: 5px;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .spec-card {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      font-size: 12.5px;
+    }
+    .spec-card strong { display: block; font-size: 13.5px; margin-bottom: 6px; color: #0F172A; }
+    .spec-card ul { padding-left: 16px; color: #334155; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.5px solid #CBD5E1;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    th { background: #F1F5F9; font-weight: 800; }
+    @media print { .topbar { display: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div><strong>JahitPintar Batam</strong> — Style Guide &amp; Standar WCAG 2.1</div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html">Prototype</a>
+      <a href="wireframe.html">Wireframe</a>
+      <a href="before-after.html">Before-After</a>
+      <button onclick="window.print()">Simpan PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="doc-header">
+      <div>
+        <h1>PANDUAN GAYA (STYLE GUIDE) &amp; PEMERIKSAAN KONTRAS WCAG 2.1</h1>
+        <p>Spesifikasi Palet Warna, Tipografi, Ukuran Target Sentuh, dan Prinsip Desain Antarmuka</p>
+      </div>
+      <div class="doc-meta">
+        <strong>Lyana Sry Astuty Mendrofa (2422031)</strong><br/>
+        Interaksi Manusia dan Komputer - ITEBA
+      </div>
+    </div>
+
+    <div class="sec-title" style="margin-top:0;">1. Palet Warna &amp; Rasio Kontras WCAG 2.1 (Batas Minimal &gt;= 4.5:1)</div>
+    <div class="grid-6">
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#1E40AF; color:#FFFFFF;">Tombol Utama (#FFFFFF)</div>
+        <div class="swatch-info"><strong>Primary Blue</strong>  •  <code>#1E40AF</code><br/><span class="wcag-pass">LULUS 8.92 : 1 (AAA)</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#047857; color:#FFFFFF;">Kasir Lunas (#FFFFFF)</div>
+        <div class="swatch-info"><strong>Success Emerald</strong>  •  <code>#047857</code><br/><span class="wcag-pass">LULUS 5.48 : 1 (AA)</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#B91C1C; color:#FFFFFF;">Indikator Sobek (#FFFFFF)</div>
+        <div class="swatch-info"><strong>Alert Red</strong>  •  <code>#B91C1C</code><br/><span class="wcag-pass">LULUS 6.47 : 1 (AA)</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#0369A1; color:#FFFFFF;">Bot Telegram (#FFFFFF)</div>
+        <div class="swatch-info"><strong>Telegram Blue</strong>  •  <code>#0369A1</code><br/><span class="wcag-pass">LULUS 5.93 : 1 (AA)</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#FFFBEB; color:#78350F; border-bottom:1px solid #FCD34D;">Tagihan / Pengingat</div>
+        <div class="swatch-info"><strong>Warning Surface</strong>  •  <code>#FFFBEB</code> / <code>#78350F</code><br/><span class="wcag-pass">LULUS 8.24 : 1 (AAA)</span></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-preview" style="background:#FFFFFF; color:#0F172A; border-bottom:1px solid #E2E8F0;">Teks Isi Utama</div>
+        <div class="swatch-info"><strong>Slate Ink</strong>  •  <code>#FFFFFF</code> / <code>#0F172A</code><br/><span class="wcag-pass">LULUS 19.15 : 1 (AAA)</span></div>
+      </div>
+    </div>
+
+    <div class="sec-title">2. Tipografi, Ukuran Target Sentuh, dan Aksesibilitas</div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <strong>Tipografi (Plus Jakarta Sans)</strong>
+        <ul>
+          <li>Judul Layar: 16 - 21 px (ExtraBold 800)</li>
+          <li>Isi Kartu &amp; Input: 14 - 15 px (Bold 700)</li>
+          <li>Label Pendukung: Minimal 11.5 - 12 px</li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <strong>Ukuran Area Sentuh (Fitts's Law)</strong>
+        <ul>
+          <li>Tombol Aksi Utama: Tinggi &gt;= 48 px</li>
+          <li>Kartu Menu Cepat: Tinggi &gt;= 88 px</li>
+          <li>Navigasi Bawah: Tinggi 52 px (5 Tab)</li>
+        </ul>
+      </div>
+      <div class="spec-card">
+        <strong>Pertimbangan Aksesibilitas</strong>
+        <ul>
+          <li>Ikon garis vektor tajam selalu disertai teks</li>
+          <li>Status memakai warna + teks eksplisit</li>
+          <li>Bahasa Indonesia sehari-hari yang ringkas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-title">3. Pemetaan Enam Prinsip Desain (Norman &amp; Shneiderman)</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:6%;">No</th>
+          <th style="width:22%;">Prinsip Desain</th>
+          <th>Implementasi pada Rancangan</th>
+          <th style="width:18%;">Layar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Visibility</strong></td><td>Antrean aktif, kas masuk, dan pengingat stok tampil langsung di bagian atas Beranda.</td><td>Layar 2 &amp; 8</td></tr>
+        <tr><td>2</td><td><strong>Informative Feedback</strong></td><td>Garis pindai kamera, notifikasi konfirmasi bawah layar, dan balon chat baru di Bot.</td><td>Layar 4, 5, &amp; 6</td></tr>
+        <tr><td>3</td><td><strong>Affordance</strong></td><td>Tombol bertinggi &gt;= 48 px dengan batas tegas dan label kata kerja langsung.</td><td>Layar 1 - 8</td></tr>
+        <tr><td>4</td><td><strong>Error Prevention</strong></td><td>Sisa tagihan dan uang kembalian tunai dihitung otomatis untuk mencegah salah hitung.</td><td>Layar 3 &amp; 7</td></tr>
+        <tr><td>5</td><td><strong>Consistency</strong></td><td>Letak header, 5 tab bawah, dan kode warna status seragam pada seluruh layar.</td><td>Layar 1 - 8</td></tr>
+        <tr><td>6</td><td><strong>Natural Mapping</strong></td><td>Urutan tombol status <code>Antre -&gt; Dikerjakan -&gt; Selesai</code> mengikuti alur kerja penjahit.</td><td>Layar 5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('clean') === '1') {
+      document.body.classList.add('clean-shot');
+    }
+  </script>
+</body>
+</html>

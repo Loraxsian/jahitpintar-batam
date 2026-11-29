@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe Low-Fidelity & Diagram Alur - JahitPintar Batam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background: #FFFFFF;
+      color: #0F172A;
+      line-height: 1.45;
+    }
+    .topbar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .topbar a, .topbar button {
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 6px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.clean-shot .topbar { display: none !important; }
+
+    .sheet {
+      width: 1200px;
+      margin: 0 auto;
+      padding: 32px 38px 36px;
+      background: #FFFFFF;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2.5px solid #0F172A;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .doc-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .doc-header p {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0F172A;
+      background: #F1F5F9;
+      border-left: 4px solid #0F172A;
+      padding: 7px 12px;
+      margin-bottom: 14px;
+    }
+    .flow-panel {
+      border: 1.5px solid #94A3B8;
+      border-radius: 12px;
+      padding: 16px 20px;
+      background: #F8FAFC;
+      margin-bottom: 24px;
+    }
+
+    /* Clean 3x2 Low-Fidelity Wireframe Grid (Monochrome Grayscale) */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .wf-frame {
+      border: 2px solid #334155;
+      border-radius: 18px;
+      padding: 12px 13px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 410px;
+    }
+    .wf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .wf-bar {
+      border: 1.5px solid #64748B;
+      background: #F1F5F9;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      border-radius: 5px;
+    }
+    .wf-wire-img {
+      border: 1.5px solid #64748B;
+      background:
+        linear-gradient(to top left, transparent 48.5%, #CBD5E1 49.5%, #CBD5E1 50.5%, transparent 51.5%),
+        linear-gradient(to top right, transparent 48.5%, #CBD5E1 49.5%, #CBD5E1 50.5%, transparent 51.5%);
+      background-color: #F8FAFC;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      border-radius: 5px;
+    }
+    .wf-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .wf-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .wf-box {
+      border: 1.5px dashed #64748B;
+      background: #F8FAFC;
+      padding: 7px 8px;
+      font-size: 11px;
+      color: #334155;
+      border-radius: 5px;
+    }
+    .wf-field {
+      border: 1.5px solid #94A3B8;
+      background: #FFFFFF;
+      padding: 6px 8px;
+      font-size: 11px;
+      color: #475569;
+      border-radius: 5px;
+    }
+    .wf-cta {
+      border: 2px solid #0F172A;
+      background: #E2E8F0;
+      padding: 7px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      border-radius: 6px;
+    }
+    .wf-bottom-tabs {
+      margin-top: auto;
+      border-top: 1.5px solid #64748B;
+      padding-top: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .wf-bottom-tabs .act {
+      color: #0F172A;
+      text-decoration: underline;
+      font-weight: 800;
+    }
+    .wf-caption {
+      font-size: 10.5px;
+      color: #334155;
+      background: #F1F5F9;
+      border-left: 3px solid #334155;
+      padding: 4px 7px;
+      font-weight: 600;
+    }
+    @media print {
+      .topbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div><strong>JahitPintar Batam</strong> — Wireframe Low-Fidelity &amp; Diagram Alur</div>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html">Prototype</a>
+      <a href="style-guide.html">Style Guide</a>
+      <a href="before-after.html">Before-After</a>
+      <button onclick="window.print()">Simpan PDF</button>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <div class="doc-header">
+      <div>
+        <h1>WIREFRAME LOW-FIDELITY &amp; DIAGRAM ALUR NAVIGASI (USER FLOW)</h1>
+        <p>Studi Kasus: Aplikasi Pemesanan dan Kasir POS UMKM Penjahit (JahitPintar Batam)</p>
+      </div>
+      <div class="doc-meta">
+        <strong>Lyana Sry Astuty Mendrofa (2422031)</strong><br/>
+        Interaksi Manusia dan Komputer - ITEBA
+      </div>
+    </div>
+
+    <div class="sec-title">Bagian 1. Struktur Navigasi (Information Architecture) &amp; User Flow Utama</div>
+    <div class="flow-panel">
+      <svg viewBox="0 0 1080 215" width="100%" height="auto" role="img" aria-label="Diagram Alur Navigasi">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0F172A" />
+          </marker>
+        </defs>
+
+        <!-- Node 1 -->
+        <rect x="12" y="76" width="130" height="62" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="77" y="103" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">1. Layar Masuk</text>
+        <text x="77" y="121" text-anchor="middle" font-size="10.5" fill="#475569">Pilih Peran &amp; PIN</text>
+
+        <!-- Node 2 -->
+        <rect x="182" y="76" width="145" height="62" rx="8" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
+        <text x="254" y="103" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">2. Beranda Utama</text>
+        <text x="254" y="121" text-anchor="middle" font-size="10.5" fill="#CBD5E1">Hub 4 Menu Cepat</text>
+
+        <!-- Node 3 -->
+        <rect x="372" y="14" width="168" height="58" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="456" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">3. Terima Jahitan</text>
+        <text x="456" y="56" text-anchor="middle" font-size="10.5" fill="#475569">Jenis &amp; Ongkos Fleksibel</text>
+
+        <!-- Node 4 -->
+        <rect x="372" y="142" width="168" height="58" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="456" y="167" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">4. Kamera AI (VCS)</text>
+        <text x="456" y="184" text-anchor="middle" font-size="10.5" fill="#475569">Cek Sobekan / Kain</text>
+
+        <!-- Node 5 -->
+        <rect x="585" y="76" width="165" height="62" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="667" y="103" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">5. Status Jahitan</text>
+        <text x="667" y="121" text-anchor="middle" font-size="10.5" fill="#475569">Antre -&gt; Dikerjakan -&gt; Selesai</text>
+
+        <!-- Node 6 -->
+        <rect x="795" y="14" width="155" height="58" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+        <text x="872" y="39" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">6. Bot Telegram</text>
+        <text x="872" y="56" text-anchor="middle" font-size="10.5" fill="#475569">Notifikasi Otomatis</text>
+
+        <!-- Node 7 -->
+        <rect x="795" y="142" width="155" height="58" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+        <text x="872" y="167" text-anchor="middle" font-size="12" font-weight="800" fill="#0F172A">7. Kasir POS</text>
+        <text x="872" y="184" text-anchor="middle" font-size="10.5" fill="#475569">QRIS / Tunai &amp; Nota</text>
+
+        <!-- Node 8 -->
+        <rect x="978" y="76" width="92" height="62" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+        <text x="1024" y="103" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F172A">8. Laporan</text>
+        <text x="1024" y="121" text-anchor="middle" font-size="10" fill="#475569">Stok &amp; Kas</text>
+
+        <!-- Connectors -->
+        <line x1="142" y1="107" x2="179" y2="107" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="327" y1="92" x2="369" y2="48" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="327" y1="122" x2="369" y2="168" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="540" y1="45" x2="582" y2="94" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="540" y1="170" x2="582" y2="120" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="750" y1="94" x2="792" y2="48" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="750" y1="120" x2="792" y2="168" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="950" y1="170" x2="995" y2="141" stroke="#0F172A" stroke-width="2" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <div class="sec-title">Bagian 2. Rancangan Wireframe Low-Fidelity (Enam Layar Utama)</div>
+    <div class="wf-grid">
+
+      <!-- WF 01 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-01 : LAYAR MASUK</span><span>AWAL</span></div>
+        <div class="wf-wire-img">[ IKON &amp; IDENTITAS JAHITPINTAR ]</div>
+        <div class="wf-2col">
+          <div class="wf-box" style="text-align:center; border-style:solid; font-weight:800;">[Tab: Penjahit]</div>
+          <div class="wf-box" style="text-align:center;">[Tab: Pelanggan]</div>
+        </div>
+        <div class="wf-field">Input Teks: Nama Usaha Jahit</div>
+        <div class="wf-field">Input PIN: [ * * * * ]</div>
+        <div class="wf-cta">[ TOMBOL: MASUK KE BERANDA ]</div>
+        <div class="wf-caption" style="margin-top:auto;">Alur: Validasi PIN lalu mengarahkan pengguna ke WF-02 (Beranda).</div>
+      </div>
+
+      <!-- WF 02 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-02 : BERANDA UTAMA</span><span>HUB</span></div>
+        <div class="wf-bar"><span>Beranda</span><span>[Bot Tele]</span></div>
+        <div class="wf-box">Banner Info: 3 jahitan aktif | 2 stok tipis</div>
+        <div class="wf-2col">
+          <div class="wf-box">Antrean Aktif: <strong>3</strong></div>
+          <div class="wf-box">Kas Hari Ini: <strong>Rp 185rb</strong></div>
+        </div>
+        <div class="wf-2col">
+          <div class="wf-cta">[ + Terima Jahitan ]</div>
+          <div class="wf-cta">[ Cek Sobek/Kain ]</div>
+          <div class="wf-cta">[ Status Jahit ]</div>
+          <div class="wf-cta">[ Kasir POS ]</div>
+        </div>
+        <div class="wf-box">Daftar Antrean Terdekat (2 Pesanan)</div>
+        <div class="wf-bottom-tabs"><span class="act">Beranda</span><span>Pesanan</span><span>Kamera</span><span>Progres</span><span>Kasir</span></div>
+      </div>
+
+      <!-- WF 03 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-03 : TERIMA JAHITAN</span><span>INPUT</span></div>
+        <div class="wf-bar"><span>&larr; Terima Jahitan</span><span>2 Langkah</span></div>
+        <div class="wf-2col">
+          <div class="wf-box" style="text-align:center;">1. Pilih Jenis</div>
+          <div class="wf-box" style="text-align:center; border-style:solid; font-weight:800;">2. Detail &amp; Harga</div>
+        </div>
+        <div class="wf-field">Nama Pelanggan &amp; Catatan Ukuran</div>
+        <div class="wf-2col">
+          <div class="wf-field">Ongkos: [ Rp 20.000 ]</div>
+          <div class="wf-field">Jumlah: [ 1 Pcs ]</div>
+        </div>
+        <div class="wf-field">DP Awal: [ Rp 0 ]  |  [+ Lipatan Foto Baju]</div>
+        <div class="wf-cta">[ TOMBOL: SIMPAN JAHITAN ]</div>
+        <div class="wf-bottom-tabs"><span>Beranda</span><span class="act">Pesanan</span><span>Kamera</span><span>Progres</span><span>Kasir</span></div>
+      </div>
+
+      <!-- WF 04 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-04 : KAMERA AI (VCS)</span><span>INSPEKSI</span></div>
+        <div class="wf-bar"><span>&larr; Kamera AI</span><span>Siap Pindai</span></div>
+        <div class="wf-wire-img" style="height:92px;">[ VIEWFINDER KAMERA + KOTAK DETEKSI ]</div>
+        <div class="wf-2col">
+          <div class="wf-cta">[ Uji Deteksi Sobek ]</div>
+          <div class="wf-cta">[ Uji Kain Normal ]</div>
+        </div>
+        <div class="wf-box">Panel Hasil: Ukuran Sobekan (2,0 cm) &amp; Estimasi Ongkos Tambal</div>
+        <div class="wf-cta">[ SIMPAN BUKTI &amp; LANJUT &rarr; ]</div>
+        <div class="wf-bottom-tabs"><span>Beranda</span><span>Pesanan</span><span class="act">Kamera</span><span>Progres</span><span>Kasir</span></div>
+      </div>
+
+      <!-- WF 05 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-05 : STATUS JAHITAN</span><span>PROGRES</span></div>
+        <div class="wf-bar"><span>&larr; Status Jahit</span><span>[Bot Tele]</span></div>
+        <div class="wf-field">Input Cari: Nama pelanggan / kode #JP...</div>
+        <div class="wf-box">
+          <div style="display:flex; justify-content:space-between;"><strong>Bang Dedi (#JP-101)</strong><span>[Tagihan 20rb]</span></div>
+          <div style="font-size:10px; margin:3px 0 6px;">Jahit Lubang / Sobek - Lutut kanan</div>
+          <div class="wf-3col" style="text-align:center;">
+            <span style="border:1px solid #475569; padding:3px;">Antre</span>
+            <span style="border:1.5px solid #0F172A; background:#CBD5E1; padding:3px; font-weight:800;">Dikerjakan</span>
+            <span style="border:1px solid #475569; padding:3px;">Selesai</span>
+          </div>
+        </div>
+        <div class="wf-caption">Klik tahap otomatis memicu notifikasi ke Bot Telegram pelanggan.</div>
+        <div class="wf-bottom-tabs"><span>Beranda</span><span>Pesanan</span><span>Kamera</span><span class="act">Progres</span><span>Kasir</span></div>
+      </div>
+
+      <!-- WF 06 -->
+      <div class="wf-frame">
+        <div class="wf-top"><span>WF-06 : KASIR POS &amp; NOTA</span><span>BAYAR</span></div>
+        <div class="wf-bar"><span>&larr; Kasir POS</span><span>Transaksi</span></div>
+        <div class="wf-field">Dropdown: [ Bu Sari - Jahit Baru (Rp 140rb) ]</div>
+        <div class="wf-box">
+          Total: Rp 290.000  |  DP Masuk: Rp 150.000<br/>
+          <strong>Sisa Tagihan: Rp 140.000</strong>
+        </div>
+        <div class="wf-2col">
+          <div class="wf-box" style="text-align:center; border-style:solid; font-weight:800;">[ QRIS UMKM ]</div>
+          <div class="wf-box" style="text-align:center;">[ Uang Tunai ]</div>
+        </div>
+        <div class="wf-cta">[ BAYAR LUNAS &amp; CETAK NOTA ]</div>
+        <div class="wf-bottom-tabs"><span>Beranda</span><span>Pesanan</span><span>Kamera</span><span>Progres</span><span class="act">Kasir</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('clean') === '1') {
+      document.body.classList.add('clean-shot');
+    }
+  </script>
+</body>
+</html>
