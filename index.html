@@ -367,7 +367,7 @@
         <section class="screen" id="screen-7">
           <div class="form-group">
             <label class="form-label" for="posOrderSelect">Pilih Pesanan Pelanggan</label>
-            <select id="posOrderSelect" class="form-control" onchange="updatePosCalculation()"></select>
+            <select id="posOrderSelect" class="form-control" onchange="resetCashInput(); updatePosCalculation()"></select>
           </div>
 
           <div class="card" id="posDetailCard">
@@ -388,12 +388,18 @@
 
           <div class="card" id="cashCalculatorBox" style="display:none;">
             <div class="form-group" style="margin-bottom:8px;">
-              <label class="form-label" for="cashReceivedInput">Uang Diterima (Rp)</label>
-              <input id="cashReceivedInput" class="form-control" type="number" step="5000" oninput="calcCashChange()" />
+              <label class="form-label" for="cashReceivedInput">Uang Diterima dari Pelanggan (Rp)</label>
+              <input id="cashReceivedInput" class="form-control" type="number" step="1000" min="0" placeholder="Contoh: 50000" oninput="calcCashChange()" />
             </div>
-            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
-              <span>Uang Kembalian</span>
-              <span id="cashChangeOutput" style="color:var(--success);">Rp 0</span>
+            <div class="cash-quick" id="cashQuickRow">
+              <button type="button" class="btn btn-sm btn-outline" onclick="setCashQuick('pas')">Uang Pas</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setCashQuick(20000)">20 rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setCashQuick(50000)">50 rb</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="setCashQuick(100000)">100 rb</button>
+            </div>
+            <div class="cash-result" id="cashResultBox">
+              <span id="cashChangeLabel">Uang Kembalian</span>
+              <span id="cashChangeOutput">Rp 0</span>
             </div>
           </div>
 

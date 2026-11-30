@@ -780,6 +780,41 @@ details.optional-box[open] summary::after { content: '- Tutup'; }
   margin-bottom: 10px;
 }
 
+/* Kalkulator uang tunai */
+.cash-quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cash-quick .btn-sm {
+  width: 100%;
+  padding: 7px 4px;
+  font-size: 12px;
+}
+.cash-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14.5px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+}
+.cash-result.ok {
+  background: var(--success-soft);
+  color: var(--success-soft-text);
+  border-color: #6EE7B7;
+}
+.cash-result.short {
+  background: var(--danger-soft);
+  color: var(--danger-soft-text);
+  border-color: #FCA5A5;
+}
+
 @media (max-width: 480px) {
   .workspace-wrap { padding: 0; }
   .phone-shell { max-width: 100%; height: 100vh; border-radius: 0; border: none; }

@@ -403,37 +403,92 @@ function selectPayMethod(method) {
   if (method === 'Tunai') calcCashChange();
 }
 
-function updatePosCalculation() {
+function getSelectedOrder() {
   const select = document.getElementById('posOrderSelect');
-  const ord = state.orders.find((o) => o.id === select.value) || state.orders[0];
+  return state.orders.find((o) => o.id === select.value) || null;
+}
+
+function getDue(ord) {
+  return ord && !ord.paid ? Math.max(0, ord.total - ord.dp) : 0;
+}
+
+function updatePosCalculation() {
+  const ord = getSelectedOrder() || state.orders[0];
   if (!ord) return;
 
-  const due = ord.paid ? 0 : Math.max(0, ord.total - ord.dp);
+  const due = getDue(ord);
   document.getElementById('posServiceName').textContent = `${ord.service} (${ord.qty}x)`;
   document.getElementById('posTotalAmount').textContent = formatRp(ord.total);
   document.getElementById('posDpPaid').textContent = formatRp(ord.paid ? ord.total : ord.dp);
   document.getElementById('posRemainingDue').textContent = ord.paid ? 'LUNAS' : formatRp(due);
+  calcCashChange();
+}
 
-  const cashInput = document.getElementById('cashReceivedInput');
-  if (cashInput) cashInput.value = due;
+function resetCashInput() {
+  const input = document.getElementById('cashReceivedInput');
+  if (input) input.value = '';
+}
+
+function setCashQuick(value) {
+  const ord = getSelectedOrder();
+  if (!ord) return;
+  const due = getDue(ord);
+  document.getElementById('cashReceivedInput').value = value === 'pas' ? due : value;
   calcCashChange();
 }
 
 function calcCashChange() {
-  const select = document.getElementById('posOrderSelect');
-  const ord = state.orders.find((o) => o.id === select.value);
-  if (!ord) return;
-  const due = ord.paid ? 0 : Math.max(0, ord.total - ord.dp);
-  const received = Number(document.getElementById('cashReceivedInput').value || 0);
-  document.getElementById('cashChangeOutput').textContent = formatRp(Math.max(0, received - due));
+  const ord = getSelectedOrder();
+  const box = document.getElementById('cashResultBox');
+  const label = document.getElementById('cashChangeLabel');
+  const out = document.getElementById('cashChangeOutput');
+  if (!ord || !box) return;
+
+  const due = getDue(ord);
+  const raw = document.getElementById('cashReceivedInput').value;
+
+  box.classList.remove('ok', 'short');
+  if (raw === '') {
+    label.textContent = 'Uang Kembalian';
+    out.textContent = 'Isi uang diterima';
+    return;
+  }
+
+  const received = Number(raw);
+  const diff = received - due;
+  if (diff >= 0) {
+    label.textContent = diff === 0 ? 'Uang Pas' : 'Uang Kembalian';
+    out.textContent = formatRp(diff);
+    box.classList.add('ok');
+  } else {
+    label.textContent = 'Uang Kurang';
+    out.textContent = formatRp(Math.abs(diff));
+    box.classList.add('short');
+  }
 }
 
 function processPosPayment() {
-  const select = document.getElementById('posOrderSelect');
-  const ord = state.orders.find((o) => o.id === select.value);
+  const ord = getSelectedOrder();
   if (!ord) return;
 
-  const due = ord.paid ? 0 : Math.max(0, ord.total - ord.dp);
+  const due = getDue(ord);
+  let received = due;
+  let change = 0;
+
+  if (state.payMethod === 'Tunai' && due > 0) {
+    const raw = document.getElementById('cashReceivedInput').value;
+    if (raw === '') {
+      showToast('Isi dulu uang yang diterima dari pelanggan');
+      return;
+    }
+    received = Number(raw);
+    if (received < due) {
+      showToast('Uang kurang ' + formatRp(due - received));
+      return;
+    }
+    change = received - due;
+  }
+
   if (due > 0) {
     ord.paid = true;
     ord.dp = ord.total;
@@ -454,9 +509,13 @@ function processPosPayment() {
     service: ord.service,
     qty: ord.qty,
     total: ord.total,
-    method: state.payMethod
+    due,
+    method: state.payMethod,
+    received,
+    change
   };
 
+  resetCashInput();
   saveState();
   renderAll();
   openReceiptModal();
@@ -465,13 +524,19 @@ function processPosPayment() {
 function openReceiptModal() {
   const r = state.lastReceipt;
   if (!r) return;
+  const cashRows = r.method === 'Tunai' && r.due > 0
+    ? `
+    <div class="receipt-row"><span>Tagihan Dibayar</span><strong>${formatRp(r.due)}</strong></div>
+    <div class="receipt-row"><span>Uang Diterima</span><strong>${formatRp(r.received)}</strong></div>
+    <div class="receipt-row"><span>Uang Kembalian</span><strong style="color:var(--success);">${formatRp(r.change)}</strong></div>`
+    : '';
   document.getElementById('receiptShopLabel').textContent = state.shopName + ' - Batam';
   document.getElementById('receiptBody').innerHTML = `
     <div class="receipt-row"><span>Kode Pesanan</span><strong>#${r.orderId}</strong></div>
     <div class="receipt-row"><span>Pelanggan</span><strong>${r.customer}</strong></div>
     <div class="receipt-row"><span>Layanan</span><span>${r.service} (${r.qty}x)</span></div>
     <div class="receipt-row"><span>Total Ongkos</span><strong>${formatRp(r.total)}</strong></div>
-    <div class="receipt-row"><span>Metode Bayar</span><span>${r.method}</span></div>
+    <div class="receipt-row"><span>Metode Bayar</span><span>${r.method}</span></div>${cashRows}
     <div class="receipt-row"><span>Status</span><span class="badge badge-green">LUNAS</span></div>
   `;
   document.getElementById('receiptModal').classList.add('open');
@@ -486,7 +551,7 @@ function sendReceiptToTelegram() {
   if (r) {
     state.tgMessages.push({
       sender: 'bot',
-      text: `[NOTA LUNAS #${r.orderId}] ${r.customer}\nTotal ${formatRp(r.total)} via ${r.method} - LUNAS.`,
+      text: `[NOTA LUNAS #${r.orderId}] ${r.customer}\nTotal ${formatRp(r.total)} via ${r.method}${r.method === 'Tunai' && r.due > 0 ? `\nDiterima ${formatRp(r.received)} | Kembalian ${formatRp(r.change)}` : ''}\nStatus: LUNAS.`,
       time: nowTime()
     });
     saveState();
