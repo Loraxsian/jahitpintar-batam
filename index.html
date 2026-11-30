@@ -245,8 +245,16 @@
               </div>
 
               <div class="form-group" style="margin-bottom:10px;">
-                <label class="form-label" for="orderDp">DP / Bayar Awal (Isi 0 jika bayar nanti)</label>
-                <input id="orderDp" class="form-control" type="number" step="5000" value="0" oninput="recalcOrderPreview()" />
+                <label class="form-label">Pembayaran Awal</label>
+                <div class="segmented" style="margin-bottom:8px;">
+                  <button type="button" class="seg-btn active" id="dpModeNone" onclick="setDpMode('none')">Tanpa DP</button>
+                  <button type="button" class="seg-btn" id="dpModeYes" onclick="setDpMode('dp')">Pakai DP</button>
+                </div>
+                <p class="dp-hint" id="dpHint">Pelanggan membayar seluruh ongkos saat pakaian diambil.</p>
+                <div id="dpInputGroup" style="display:none; margin-top:8px;">
+                  <label class="form-label" for="orderDp">Nominal DP (Rp)</label>
+                  <input id="orderDp" class="form-control" type="number" step="1000" min="0" value="0" placeholder="Contoh: 50000" oninput="recalcOrderPreview()" />
+                </div>
               </div>
 
               <details class="optional-box">
@@ -269,8 +277,8 @@
 
               <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:var(--primary-soft); border-radius:10px; margin-bottom:12px;">
                 <div>
-                  <div style="font-size:12px; color:var(--text-muted); font-weight:700;">Total <span id="orderTotalPreview">Rp 20.000</span></div>
-                  <div style="font-size:14px; font-weight:800; color:var(--primary-soft-text);">Sisa Bayar <span id="orderRemainPreview">Rp 20.000</span></div>
+                  <div style="font-size:12px; color:var(--text-muted); font-weight:700;">Total Ongkos <span id="orderTotalPreview">Rp 20.000</span>  •  <span id="orderDpPreview">Tanpa DP</span></div>
+                  <div style="font-size:14px; font-weight:800; color:var(--primary-soft-text);">Jumlah Tagihan <span id="orderRemainPreview">Rp 20.000</span></div>
                 </div>
                 <button type="button" class="link-btn" onclick="openNewOrderStep(1)">Ganti Jenis</button>
               </div>
@@ -373,10 +381,10 @@
           <div class="card" id="posDetailCard">
             <div class="receipt-row"><span style="color:var(--text-muted);">Jenis Layanan</span><strong id="posServiceName">-</strong></div>
             <div class="receipt-row"><span style="color:var(--text-muted);">Total Ongkos</span><strong id="posTotalAmount">Rp 0</strong></div>
-            <div class="receipt-row"><span style="color:var(--text-muted);">DP Masuk</span><strong id="posDpPaid" style="color:var(--success);">Rp 0</strong></div>
+            <div class="receipt-row"><span style="color:var(--text-muted);">Uang Muka (DP)</span><strong id="posDpPaid" style="color:var(--text-muted);">Tanpa DP</strong></div>
             <hr style="border:none; border-top:1px dashed var(--border-input); margin:10px 0;" />
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:16.5px; font-weight:800;">
-              <span>Sisa Tagihan</span>
+              <span>Jumlah Tagihan</span>
               <span id="posRemainingDue" style="color:var(--primary);">Rp 0</span>
             </div>
           </div>
@@ -416,7 +424,7 @@
               <div class="stat-value" id="reportTotalCash" style="color:var(--success);">Rp 0</div>
             </div>
             <div class="stat-box">
-              <div class="stat-label">Nota Lunas</div>
+              <div class="stat-label">Pesanan Lunas</div>
               <div class="stat-value" id="reportPaidCount">0</div>
             </div>
           </div>

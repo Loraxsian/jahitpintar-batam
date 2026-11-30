@@ -781,6 +781,11 @@ details.optional-box[open] summary::after { content: '- Tutup'; }
 }
 
 /* Kalkulator uang tunai */
+.dp-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
 .cash-quick {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

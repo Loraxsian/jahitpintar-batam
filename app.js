@@ -2,7 +2,7 @@
 // JahitPintar Batam — Clean Accessible UI Logic (SVG Icons, Zero Emoji)
 // ==========================================================================
 
-const STORAGE_KEY = 'jahitpintar_batam_v5';
+const STORAGE_KEY = 'jahitpintar_batam_v6';
 
 const SCREEN_META = {
   1: { title: 'JahitPintar', subtitle: 'Masuk Akun', showBack: false, showNav: false },
@@ -101,7 +101,7 @@ const DEFAULT_STATE = {
     },
     {
       sender: 'bot',
-      text: '[UPDATE #JP-101] Bang Dedi\nLayanan: Jahit Lubang / Sobek\nStatus: SEDANG DIKERJAKAN (Tagihan Rp 20.000).',
+      text: '[UPDATE #JP-101] Bang Dedi\nJenis Layanan: Jahit Lubang / Sobek\nStatus: SEDANG DIKERJAKAN (Jumlah Tagihan Rp 20.000).',
       time: '09:25'
     }
   ]
@@ -206,9 +206,28 @@ function selectCatalogIndex(idx) {
   state.selectedCatIndex = idx;
   const cur = state.catalogItems[idx];
   document.getElementById('orderUnitPrice').value = cur.price;
+  // Jahit baju baru biasanya pakai DP, permak harian biasanya tanpa DP
   document.getElementById('orderDp').value = idx === 3 ? 50000 : 0;
+  setDpMode(idx === 3 ? 'dp' : 'none');
   renderCatalogGrid();
+}
+
+// Mode pembayaran awal: 'none' = Tanpa DP (bayar saat ambil), 'dp' = Pakai DP
+function setDpMode(mode) {
+  state.dpMode = mode;
+  const useDp = mode === 'dp';
+  document.getElementById('dpModeNone').classList.toggle('active', !useDp);
+  document.getElementById('dpModeYes').classList.toggle('active', useDp);
+  document.getElementById('dpInputGroup').style.display = useDp ? 'block' : 'none';
+  document.getElementById('dpHint').textContent = useDp
+    ? 'Pelanggan membayar sebagian di awal, sisanya dibayar saat pakaian diambil.'
+    : 'Pelanggan membayar seluruh ongkos saat pakaian diambil.';
   recalcOrderPreview();
+}
+
+function getOrderDp() {
+  if (state.dpMode !== 'dp') return 0;
+  return Math.max(0, Number(document.getElementById('orderDp').value || 0));
 }
 
 function togglePriceEditor() {
@@ -251,10 +270,11 @@ function openNewOrderStep(stepNum) {
 function recalcOrderPreview() {
   const unitPrice = Math.max(0, Number(document.getElementById('orderUnitPrice').value || 0));
   const qty = Math.max(1, Number(document.getElementById('orderQty').value || 1));
-  const dp = Math.max(0, Number(document.getElementById('orderDp').value || 0));
+  const dp = getOrderDp();
   const total = unitPrice * qty;
   const remain = Math.max(0, total - dp);
   document.getElementById('orderTotalPreview').textContent = formatRp(total);
+  document.getElementById('orderDpPreview').textContent = dp > 0 ? 'DP ' + formatRp(dp) : 'Tanpa DP';
   document.getElementById('orderRemainPreview').textContent = formatRp(remain);
 }
 
@@ -264,12 +284,24 @@ function submitNewOrder() {
   const telegram = document.getElementById('orderTelegram').value.trim() || '@pelanggan';
   const unitPrice = Math.max(5000, Number(document.getElementById('orderUnitPrice').value || 20000));
   const qty = Math.max(1, Number(document.getElementById('orderQty').value || 1));
-  const dp = Math.max(0, Number(document.getElementById('orderDp').value || 0));
   const deadline = document.getElementById('orderDeadline').value || 'Besok';
   const notes = document.getElementById('orderNotes').value.trim() || 'Sesuai catatan ukuran';
 
   const curCat = state.catalogItems[state.selectedCatIndex] || state.catalogItems[0];
   const total = unitPrice * qty;
+  const dp = getOrderDp();
+
+  if (state.dpMode === 'dp') {
+    if (dp <= 0) {
+      showToast('Isi nominal DP atau pilih Tanpa DP');
+      return;
+    }
+    if (dp > total) {
+      showToast('DP tidak boleh lebih dari total ongkos');
+      return;
+    }
+  }
+
   const newId = 'JP-' + (101 + state.orders.length);
 
   const newOrder = {
@@ -300,9 +332,15 @@ function submitNewOrder() {
     });
   }
 
+  const payInfo = dp >= total
+    ? 'Status: LUNAS'
+    : dp > 0
+      ? `Uang Muka (DP): ${formatRp(dp)} | Jumlah Tagihan: ${formatRp(total - dp)}`
+      : `Tanpa DP | Jumlah Tagihan: ${formatRp(total)} (dibayar saat pakaian diambil)`;
+
   state.tgMessages.push({
     sender: 'bot',
-    text: `[RESI #${newId}] ${customer}\nLayanan: ${newOrder.service} (${qty}x)\nOngkos: ${formatRp(total)}${dp > 0 ? ' | DP: ' + formatRp(dp) : ' (Bayar saat ambil)'}`,
+    text: `[RESI #${newId}] ${customer}\nJenis Layanan: ${newOrder.service} (${qty}x)\nTotal Ongkos: ${formatRp(total)}\n${payInfo}`,
     time: nowTime()
   });
 
@@ -361,7 +399,7 @@ function updateOrderStatus(orderId, newStatus) {
   ord.status = newStatus;
 
   const extra = newStatus === 'Selesai'
-    ? ` Pakaian siap diambil (${ord.paid ? 'Lunas' : 'Tagihan ' + formatRp(ord.total - ord.dp)}).`
+    ? ` Pakaian siap diambil (${ord.paid ? 'Lunas' : 'Jumlah Tagihan ' + formatRp(ord.total - ord.dp)}).`
     : '';
 
   state.tgMessages.push({
@@ -383,7 +421,7 @@ function sendTelegramCommand(cmdText) {
     reply = 'Menu Layanan @JahitPintar_Bot:\n1. Cek Status Jahitan\n2. Info Ongkos Permak & Jahit\n3. Alamat & Jam Buka';
   } else if (cmdText.includes('#JP-101')) {
     const o = state.orders.find((x) => x.id === 'JP-101') || state.orders[0];
-    reply = `[STATUS #${o.id}] ${o.customer}\nLayanan: ${o.service} (${o.qty}x)\nTahap: ${o.status.toUpperCase()}\nSisa Tagihan: ${formatRp(o.paid ? 0 : o.total - o.dp)}`;
+    reply = `[STATUS #${o.id}] ${o.customer}\nJenis Layanan: ${o.service} (${o.qty}x)\nTahap: ${o.status.toUpperCase()}\nUang Muka (DP): ${o.dp > 0 ? formatRp(o.dp) : 'Tanpa DP'}\nJumlah Tagihan: ${formatRp(o.paid ? 0 : o.total - o.dp)}`;
   } else if (cmdText.includes('Ongkos')) {
     reply = 'Patokan Ongkos Toko:\n' + state.catalogItems.map((c) => `- ${c.name}: mulai ${formatRp(c.price)}`).join('\n');
   } else {
@@ -417,9 +455,11 @@ function updatePosCalculation() {
   if (!ord) return;
 
   const due = getDue(ord);
+  const dpEl = document.getElementById('posDpPaid');
   document.getElementById('posServiceName').textContent = `${ord.service} (${ord.qty}x)`;
   document.getElementById('posTotalAmount').textContent = formatRp(ord.total);
-  document.getElementById('posDpPaid').textContent = formatRp(ord.paid ? ord.total : ord.dp);
+  dpEl.textContent = ord.dp > 0 ? formatRp(ord.dp) : 'Tanpa DP';
+  dpEl.style.color = ord.dp > 0 ? 'var(--success)' : 'var(--text-muted)';
   document.getElementById('posRemainingDue').textContent = ord.paid ? 'LUNAS' : formatRp(due);
   calcCashChange();
 }
@@ -471,11 +511,16 @@ function processPosPayment() {
   const ord = getSelectedOrder();
   if (!ord) return;
 
+  if (ord.paid) {
+    showToast('Pesanan ini sudah lunas');
+    return;
+  }
+
   const due = getDue(ord);
   let received = due;
   let change = 0;
 
-  if (state.payMethod === 'Tunai' && due > 0) {
+  if (state.payMethod === 'Tunai') {
     const raw = document.getElementById('cashReceivedInput').value;
     if (raw === '') {
       showToast('Isi dulu uang yang diterima dari pelanggan');
@@ -489,19 +534,17 @@ function processPosPayment() {
     change = received - due;
   }
 
-  if (due > 0) {
-    ord.paid = true;
-    ord.dp = ord.total;
-    state.transactions.unshift({
-      id: 'TRX-0' + (state.transactions.length + 1),
-      orderId: ord.id,
-      customer: ord.customer,
-      amount: due,
-      method: state.payMethod,
-      time: nowTime(),
-      type: 'Lunas'
-    });
-  }
+  // DP asli tetap disimpan agar nota bisa menampilkan DP dan Sisa Tagihan dengan benar
+  ord.paid = true;
+  state.transactions.unshift({
+    id: 'TRX-0' + (state.transactions.length + 1),
+    orderId: ord.id,
+    customer: ord.customer,
+    amount: due,
+    method: state.payMethod,
+    time: nowTime(),
+    type: 'Lunas'
+  });
 
   state.lastReceipt = {
     orderId: ord.id,
@@ -509,6 +552,7 @@ function processPosPayment() {
     service: ord.service,
     qty: ord.qty,
     total: ord.total,
+    dp: ord.dp,
     due,
     method: state.payMethod,
     received,
@@ -524,9 +568,8 @@ function processPosPayment() {
 function openReceiptModal() {
   const r = state.lastReceipt;
   if (!r) return;
-  const cashRows = r.method === 'Tunai' && r.due > 0
+  const cashRows = r.method === 'Tunai'
     ? `
-    <div class="receipt-row"><span>Tagihan Dibayar</span><strong>${formatRp(r.due)}</strong></div>
     <div class="receipt-row"><span>Uang Diterima</span><strong>${formatRp(r.received)}</strong></div>
     <div class="receipt-row"><span>Uang Kembalian</span><strong style="color:var(--success);">${formatRp(r.change)}</strong></div>`
     : '';
@@ -534,8 +577,10 @@ function openReceiptModal() {
   document.getElementById('receiptBody').innerHTML = `
     <div class="receipt-row"><span>Kode Pesanan</span><strong>#${r.orderId}</strong></div>
     <div class="receipt-row"><span>Pelanggan</span><strong>${r.customer}</strong></div>
-    <div class="receipt-row"><span>Layanan</span><span>${r.service} (${r.qty}x)</span></div>
+    <div class="receipt-row"><span>Jenis Layanan</span><span>${r.service} (${r.qty}x)</span></div>
     <div class="receipt-row"><span>Total Ongkos</span><strong>${formatRp(r.total)}</strong></div>
+    <div class="receipt-row"><span>Uang Muka (DP)</span><span>${r.dp > 0 ? formatRp(r.dp) : 'Tanpa DP'}</span></div>
+    <div class="receipt-row"><span>Jumlah Tagihan</span><strong>${formatRp(r.due)}</strong></div>
     <div class="receipt-row"><span>Metode Bayar</span><span>${r.method}</span></div>${cashRows}
     <div class="receipt-row"><span>Status</span><span class="badge badge-green">LUNAS</span></div>
   `;
@@ -551,7 +596,7 @@ function sendReceiptToTelegram() {
   if (r) {
     state.tgMessages.push({
       sender: 'bot',
-      text: `[NOTA LUNAS #${r.orderId}] ${r.customer}\nTotal ${formatRp(r.total)} via ${r.method}${r.method === 'Tunai' && r.due > 0 ? `\nDiterima ${formatRp(r.received)} | Kembalian ${formatRp(r.change)}` : ''}\nStatus: LUNAS.`,
+      text: `[NOTA LUNAS #${r.orderId}] ${r.customer}\nTotal Ongkos: ${formatRp(r.total)} | Uang Muka (DP): ${r.dp > 0 ? formatRp(r.dp) : 'Tanpa DP'}\nJumlah Tagihan: ${formatRp(r.due)} (${r.method})${r.method === 'Tunai' ? `\nUang Diterima: ${formatRp(r.received)} | Uang Kembalian: ${formatRp(r.change)}` : ''}\nStatus: LUNAS`,
       time: nowTime()
     });
     saveState();
@@ -625,7 +670,7 @@ function renderOrdersList() {
   container.innerHTML = filtered.map((o) => {
     const payBadge = o.paid
       ? '<span class="badge badge-green">Lunas</span>'
-      : `<span class="badge badge-amber">Tagihan ${formatRp(o.total - o.dp)}</span>`;
+      : `<span class="badge badge-amber">Jumlah Tagihan ${formatRp(o.total - o.dp)}</span>`;
 
     return `
       <div class="card" style="padding:13px 14px;">
@@ -663,7 +708,7 @@ function renderPosSelect() {
   const select = document.getElementById('posOrderSelect');
   const prev = select.value;
   select.innerHTML = state.orders.map((o) => {
-    const tag = o.paid ? 'Lunas' : formatRp(o.total - o.dp);
+    const tag = o.paid ? 'Lunas' : 'Belum Lunas';
     return `<option value="${o.id}">${o.customer} - ${o.service} (${tag})</option>`;
   }).join('');
   if (prev && state.orders.some((o) => o.id === prev)) {
@@ -717,6 +762,7 @@ function renderAll() {
 function resetDemoData() {
   localStorage.removeItem(STORAGE_KEY);
   state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  setDpMode('none');
   openNewOrderStep(1);
   openReportTab('stock');
   renderAll();
@@ -738,6 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const scr = Number(params.get('screen') || 1);
   renderAll();
+  setDpMode(state.dpMode || 'none');
   goToScreen(scr >= 1 && scr <= 8 ? scr : 1);
   if (params.get('step') === '2') {
     openNewOrderStep(2);
