@@ -796,4 +796,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('vcsResultDesc').innerHTML = '<span class="badge badge-red">TERDETEKSI LUBANG 2,0 CM</span><div style="margin-top:6px;">Foto kondisi awal pakaian telah disimpan. Estimasi ongkos perbaikan: <strong>Rp 20.000 - Rp 25.000</strong>.</div>';
     document.getElementById('vcsActionArea').style.display = 'block';
   }
+  if (params.get('ord')) {
+    const sel = document.getElementById('posOrderSelect');
+    if (sel) { sel.value = params.get('ord'); updatePosCalculation(); }
+  }
+  if (params.get('pay') === 'cash') {
+    selectPayMethod('Tunai');
+    if (params.get('recv')) {
+      document.getElementById('cashReceivedInput').value = params.get('recv');
+      calcCashChange();
+    }
+    if (params.get('receipt') === '1') {
+      processPosPayment();
+    }
+  }
 });
